@@ -45,9 +45,17 @@ async function loadElf(api) {
   const base = await api.chain.syscall(NR.MMAP, 0, mapped, 3, 0x1002, -1, 0);
   if (failed(base)) throw new Error("Could not map " + elfName + ".");
   try {
-    let i = 0;
-    for (; i + 4 <= size; i += 4) api.p.write4(base.add32(i), view.getUint32(i, true));
-    for (; i < size; i++) api.p.write1(base.add32(i), view.getUint8(i));
+    if (typeof api.p.writeBytes === "function") {
+      // Stage ELF in memory-window chunks via native TypedArray.set instead of per-word writes.
+      const source = new Uint8Array(bytes);
+      const chunk = api.p.memoryWindowSize > 0 ? api.p.memoryWindowSize : 0x10000;
+      for (let offset = 0; offset < size; offset += chunk)
+        api.p.writeBytes(base.add32(offset), source.subarray(offset, Math.min(offset + chunk, size)));
+    } else {
+      let i = 0;
+      for (; i + 4 <= size; i += 4) api.p.write4(base.add32(i), view.getUint32(i, true));
+      for (; i < size; i++) api.p.write1(base.add32(i), view.getUint8(i));
+    }
     if ((api.p.read4(base) >>> 0) !== 0x464c457f)
       throw new Error(elfName + " copy failed.");
     return { name: elfName, base, size, mapped };

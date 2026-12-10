@@ -219,12 +219,6 @@ jobs:
           open("release_body.md", "w", encoding="utf-8").write(body)
           PY
 
-          for OLD in $(gh release list --limit 50 --json tagName --jq '.[].tagName'); do
-            if [ "$OLD" != "$TAG" ]; then
-              gh release delete "$OLD" --yes --cleanup-tag || true
-            fi
-          done
-
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TAG" --notes-file release_body.md
             gh release upload "$TAG" "$ELF" "$PY" "$EXE" sha256sums.txt --clobber
