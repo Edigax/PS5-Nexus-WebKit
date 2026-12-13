@@ -60,6 +60,7 @@ print-version:
 	@echo $(BUILD_VERSION)
 
 test:
+	$(PYTHON) tools/test_dependency_download.py
 	$(PYTHON) tools/test_modular_build.py
 	node tools/test_elfldr_check.js
 	node tools/test_autoload_payload.js
