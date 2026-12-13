@@ -2,14 +2,10 @@
 
 All notable releases of **PS5-Nexus-WebKit** by **Edigax**.
 
-## [ps5-nexus-webkit-v1.0.1] - 2026-12-10
-
-### Speed & Responsiveness
-- **Virtually instantaneous launch:** Eliminated the post-jailbreak pause during payload handoff, making startup from homescreen click to **PS5 Nexus Manager** or your `autoload.txt` chain feel near-instant.
-
 ## [ps5-nexus-webkit-v1.0.0] - 2026-12-08
 
 ### Initial PS5 Nexus Release
+- **Virtually instantaneous launch:** no post-jailbreak pause during payload handoff to PS5 Nexus Manager or an `autoload.txt` chain.
 - Offline PS5 WebKit browser jailbreak homescreen tile (`NEXW00001`, port `18183`) for firmwares **3.00–13.60**, powered exclusively by **Wobkot Relapse**.
 - Flat, memory-safe `#041016` / `#155DFC` UI with zero blurred shadows or gradients across the tile app, installer, pointer redirect, and PC User's Guide host.
 - Integrated with [**PS5 Nexus Loader**](https://github.com/Edigax/PS5-Nexus-Loader) and `ps5-elfldr` `v0.28-8e1af35`.
