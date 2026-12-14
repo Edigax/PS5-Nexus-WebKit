@@ -2,6 +2,11 @@
 
 All notable releases of **PS5-Nexus-WebKit** by **Edigax**.
 
+## [ps5-nexus-webkit-v1.0.1] - Beta / Pre-release
+
+- Synchronized with standalone `PS5-Nexus-Loader v1.0.1` (`nexus_autoloader/`, `NEXM00001`, `/data/nexusmgr`, port `8085`).
+- Retains standalone WebKit tile `NEXW00001`, port `18183`, process `nexuswk.elf`, and instantaneous Wobkot Relapse payload handoff.
+
 ## [ps5-nexus-webkit-v1.0.0] - 2026-12-08
 
 ### Initial PS5 Nexus Release

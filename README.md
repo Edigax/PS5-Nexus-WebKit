@@ -7,8 +7,11 @@
   Supports firmwares <b>3.00&ndash;13.60</b> &bull; Created by <b><a href="https://github.com/Edigax">Edigax</a></b>.
 </p>
 
+> [!WARNING]
+> **Beta / Pre-release Notice:** This project is in **Beta**. Jailbreak payloads interact directly with low-level PS5 kernel and system services and may cause **system instability, unexpected reboots, or kernel panics**. Always keep backups and expect occasional reboots during testing.
+
 <p align="center">
-  <a href="https://github.com/Edigax/PS5-Nexus-WebKit/releases/latest"><img src="https://img.shields.io/github/v/release/Edigax/PS5-Nexus-WebKit?style=flat-square&color=155DFC" alt="Latest Release" /></a>
+  <a href="https://github.com/Edigax/PS5-Nexus-WebKit/releases"><img src="https://img.shields.io/github/v/release/Edigax/PS5-Nexus-WebKit?include_prereleases&style=flat-square&color=155DFC" alt="Pre-release" /></a>
   <a href="https://github.com/Edigax/PS5-Nexus-WebKit/actions"><img src="https://img.shields.io/github/actions/workflow/status/Edigax/PS5-Nexus-WebKit/ci.yml?style=flat-square" alt="Build Status" /></a>
 </p>
 
@@ -33,14 +36,14 @@
 
 ### Already jailbroken? Just load the installer ELF
 
-1. Download `ps5-nexus-webkit-v1.0.0.elf` from [Releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases/latest).
+1. Download `ps5-nexus-webkit-v1.0.1.elf` from [Pre-releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases).
 2. Send it to your PS5 with `elfldr` (port `9021`) or launch it from **PS5 Nexus Manager**.
 3. Wait for AppCache caching + homescreen tile installation to finish.
 4. **Reboot once**, then launch **PS5 Nexus WebKit** from your homescreen.
 
 ### Not jailbroken yet?
 
-1. Download **`ps5-nexus-webkit-host-v1.0.0.exe`** (Windows) or **`ps5-nexus-webkit-host-v1.0.0.py`** (macOS/Linux) from [Releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases/latest) and run it (`sudo python3 ps5-nexus-webkit-host-v1.0.0.py` on macOS/Linux).
+1. Download **`ps5-nexus-webkit-host-v1.0.1.exe`** (Windows) or **`ps5-nexus-webkit-host-v1.0.1.py`** (macOS/Linux) from [Pre-releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases) and run it (`sudo python3 ps5-nexus-webkit-host-v1.0.1.py` on macOS/Linux).
 2. Set your PS5 primary DNS to your PC/Mac IP address.
 3. Open **Settings &rarr; User's Guide** to run the setup host and install the homescreen tile.
    - **Note:** Depending on firmware timing, User's Guide may take a couple of tries &mdash; press **&triangle; Reload**, or reboot the PS5 cleanly and retry.
@@ -52,11 +55,11 @@
 
 ### Option 1: PS5 Nexus Manager (Zero Config)
 
-If no `autoload.txt` config is present, **PS5 Nexus WebKit** runs **PS5 Nexus Loader**, which opens [**PS5 Nexus Manager**](https://github.com/Edigax/PS5-Nexus-Manager) in your browser wired directly to [**PS5 Nexus Mirrors**](https://github.com/Edigax/PS5-Nexus-Mirrors).
+If no `autoload.txt` config is present, **PS5 Nexus WebKit** runs **PS5 Nexus Loader**, which opens [**PS5 Nexus Manager**](https://github.com/Edigax/PS5-Nexus-Manager) in your browser (`http://<ps5-ip>:8085`) wired directly to [**PS5 Nexus Mirrors**](https://github.com/Edigax/PS5-Nexus-Mirrors).
 
 ### Option 2: Manual Config (`autoload.txt`)
 
-- Create `/ps5_autoloader` on the root of a USB drive (highest priority) or `/data/ps5_autoloader/` internally (or extract `ps5-nexus-mirrors-pack-v1.0.0.zip` from `PS5-Nexus-Mirrors`).
+- Create `/nexus_autoloader` on the root of a USB drive (highest priority) or `/data/nexus_autoloader/` internally (or extract `ps5-nexus-mirrors-pack-v1.0.1.zip` from `PS5-Nexus-Mirrors`).
 - List one `.elf` / `.bin` filename per line in `autoload.txt` (use `!1000` for a 1000 ms delay between payloads).
 
 ---
@@ -71,13 +74,14 @@ If no `autoload.txt` config is present, **PS5 Nexus WebKit** runs **PS5 Nexus Lo
 
 ## PS5 Nexus Ecosystem
 
-| Project | Role | Supported FW | Palette | Latest Release |
+| Project | Role | Supported FW | Palette | Pre-release |
 | :--- | :--- | :--- | :--- | :--- |
-| **[PS5-Nexus](https://github.com/Edigax/PS5-Nexus)** | Central hub &amp; setup guides | `3.00 – 13.60` | `#041016` / `#00A4FF` | [Repo](https://github.com/Edigax/PS5-Nexus) |
-| **[PS5-Nexus-Y2JB](https://github.com/Edigax/PS5-Nexus-Y2JB)** | Offline YouTube (`ps5-nexus-y2jb-v1.0.0.dat` &amp; `.zip`) entrypoint | `4.03 – 13.60` | `#041016` / `#FB2C36` | [Releases](https://github.com/Edigax/PS5-Nexus-Y2JB/releases/latest) |
-| **[PS5-Nexus-Loader](https://github.com/Edigax/PS5-Nexus-Loader)** | Unified native ELF loader + embedded Manager fallback | `All` | `#041016` / `#BBF451` | [Releases](https://github.com/Edigax/PS5-Nexus-Loader/releases/latest) |
-| **[PS5-Nexus-Manager](https://github.com/Edigax/PS5-Nexus-Manager)** | Indigo web UI payload manager wired to `PS5-Nexus-Mirrors` | `All` | `#041016` / `#7C86FF` | [Releases](https://github.com/Edigax/PS5-Nexus-Manager/releases/latest) |
-| **[PS5-Nexus-Mirrors](https://github.com/Edigax/PS5-Nexus-Mirrors)** | Curated 15-payload feed (`payloads_v2.json`) + `ps5-nexus-mirrors-pack-v1.0.0.zip` | `All` | `#041016` / `#53EAFD` | [Releases](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/latest) |
+| **[PS5-Nexus](https://github.com/Edigax/PS5-Nexus)** | Central hub &amp; setup guides | `3.00 – 13.60` | `#041016` / `#00A4FF` | [Pre-releases](https://github.com/Edigax/PS5-Nexus/releases) |
+| **[PS5-Nexus-Y2JB](https://github.com/Edigax/PS5-Nexus-Y2JB)** | Offline YouTube (`download0.dat` &amp; `y2jb_update.zip`) entrypoint | `4.03 – 13.60` | `#041016` / `#FB2C36` | [Pre-releases](https://github.com/Edigax/PS5-Nexus-Y2JB/releases) |
+| **[PS5-Nexus-Loader](https://github.com/Edigax/PS5-Nexus-Loader)** | Unified native ELF loader + embedded Manager fallback | `All` | `#041016` / `#BBF451` | [Pre-releases](https://github.com/Edigax/PS5-Nexus-Loader/releases) |
+| **[PS5-Nexus-Manager](https://github.com/Edigax/PS5-Nexus-Manager)** | Indigo web UI payload manager (`NEXM00001`, port `8085`) | `All` | `#041016` / `#7C86FF` | [Pre-releases](https://github.com/Edigax/PS5-Nexus-Manager/releases) |
+| **[PS5-Nexus-Manager-App](https://github.com/Edigax/PS5-Nexus-Manager-App)** | Native offline folder title (`PPSA69500`) | `All` | `#041016` / `#7C86FF` | [Pre-releases](https://github.com/Edigax/PS5-Nexus-Manager-App/releases) |
+| **[PS5-Nexus-Mirrors](https://github.com/Edigax/PS5-Nexus-Mirrors)** | Curated payload feed (`payloads_v2.json`) + `ps5-nexus-mirrors-pack-v1.0.1.zip` | `All` | `#041016` / `#53EAFD` | [Pre-releases](https://github.com/Edigax/PS5-Nexus-Mirrors/releases) |
 
 ---
 

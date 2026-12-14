@@ -41,7 +41,7 @@ REGISTRY := include/file_registry.h include/file_registry.c
 ICONS := assets/icon0.png assets/icon.ico
 INSTALLER_LOGO := frontend/installer/logo.svg
 HOST_PAYLOAD ?= $(ELF)
-PLDMGR_TAG := $(shell awk 'NR==1{print $$1}' build/deps/autoload.elf.sha256 2>/dev/null || echo v1.0.0)
+PLDMGR_TAG := $(shell awk 'NR==1{print $$1}' build/deps/autoload.elf.sha256 2>/dev/null || echo v1.0.1)
 AUTOLOAD_PAYLOAD_VIRTUAL ?= ps5-nexus-loader-$(PLDMGR_TAG).elf
 HOST_PAYLOAD_VIRTUAL ?= $(if $(filter-out installer.elf,$(notdir $(HOST_PAYLOAD))),$(notdir $(HOST_PAYLOAD)),ps5-nexus-webkit-v$(BUILD_VERSION).elf)
 

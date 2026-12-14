@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 SHELL = (Path(__file__).parent / "download_deps.sh").read_text()
 CODE = SHELL.split("<<'PY'\n", 1)[1].split("\nPY\n", 1)[0]
-TAG = "ps5-nexus-loader-v1.0.0"
+TAG = "ps5-nexus-loader-v1.0.1"
 DATA = b"fixture ELF bytes"
 HASH = hashlib.sha256(DATA).hexdigest()
 

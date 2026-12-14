@@ -17,7 +17,7 @@ with `sudo`.
 For a local HTTP check without DNS or HTTPS:
 
 ```sh
-python3 ps5-nexus-webkit-host-v1.0.0.py --no-dns --no-https --http-port 8123
+python3 ps5-nexus-webkit-host-v1.0.1.py --no-dns --no-https --http-port 8123
 ```
 
 Use `--help` for upstream host options or `--extract <directory>` to extract the
@@ -25,5 +25,5 @@ embedded page. Build both versioned artifacts with `./build_release.sh`, or buil
 only the host from an existing installer ELF with:
 
 ```sh
-make host HOST_PAYLOAD=releases/ps5-nexus-webkit-v1.0.0.elf
+make host HOST_PAYLOAD=releases/ps5-nexus-webkit-v1.0.1.elf
 ```
