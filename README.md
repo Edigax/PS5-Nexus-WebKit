@@ -35,14 +35,14 @@
 
 ### Already jailbroken? Just load the installer ELF
 
-1. Download `ps5-nexus-webkit-v1.0.0.elf` from [Releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases/latest).
+1. Download `ps5-nexus-webkit-v1.0.1.elf` from [Releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases/latest).
 2. Send it to your PS5 with `elfldr` (port `9021`) or launch it from **PS5 Nexus Manager**.
 3. Wait for AppCache caching + homescreen tile installation to finish.
 4. **Reboot once**, then launch **PS5 Nexus WebKit** from your homescreen.
 
 ### Not jailbroken yet?
 
-1. Download **`ps5-nexus-webkit-host-v1.0.0.exe`** (Windows) or **`ps5-nexus-webkit-host-v1.0.0.py`** (macOS/Linux) from [Releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases/latest) and run it (`sudo python3 ps5-nexus-webkit-host-v1.0.0.py` on macOS/Linux).
+1. Download **`ps5-nexus-webkit-host-v1.0.1.exe`** (Windows) or **`ps5-nexus-webkit-host-v1.0.1.py`** (macOS/Linux) from [Releases](https://github.com/Edigax/PS5-Nexus-WebKit/releases/latest) and run it (`sudo python3 ps5-nexus-webkit-host-v1.0.1.py` on macOS/Linux).
 2. Set your PS5 primary DNS to your PC/Mac IP address.
 3. Open **Settings &rarr; User's Guide** to run the local setup host and install the homescreen tile.
    - **Note:** Depending on firmware timing, User's Guide may take a couple of tries &mdash; press **&triangle; Reload**, or reboot the PS5 cleanly and retry.
