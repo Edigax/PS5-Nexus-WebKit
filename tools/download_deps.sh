@@ -124,4 +124,4 @@ PY
 
 # Explicit, tested dependency identities; do not silently follow latest.
 download_release "$ELFLDR_REPO" "v0.28-8e1af35" "$ELFLDR_DEST"
-download_release "$LOADER_REPO" "ps5-nexus-loader-v1.0.1" "$AUTOLOAD_DEST"
+download_release "$LOADER_REPO" "ps5-nexus-loader-v1.0.0" "$AUTOLOAD_DEST"

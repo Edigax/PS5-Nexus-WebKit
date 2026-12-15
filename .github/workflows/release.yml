@@ -197,7 +197,7 @@ jobs:
           body = "\n".join([
               f"## PS5-Nexus-WebKit {tag}",
               "",
-              "> **Beta / Pre-release Warning:** PS5 Nexus WebKit is in Beta / Pre-release. Running jailbreak payloads on PS5 may cause system instability, unexpected reboots, or kernel panics.",
+              "> **Testing Disclaimer:** Please test carefully before relying on new builds on your console. Jailbreak payloads interact directly with low-level PS5 kernel and system services and may cause system instability or unexpected reboots.",
               "",
               notes,
               "",
@@ -227,8 +227,8 @@ jobs:
             fi
           done
           if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-            gh release edit "$TAG" --prerelease --title "$TAG" --notes-file release_body.md --repo "$REPO"
+            gh release edit "$TAG" --prerelease=false --title "$TAG" --notes-file release_body.md --repo "$REPO"
             gh release upload "$TAG" "$ELF" "$PY" "$EXE" sha256sums.txt --clobber --repo "$REPO"
           else
-            gh release create "$TAG" --prerelease --title "$TAG" --notes-file release_body.md --repo "$REPO" "$ELF" "$PY" "$EXE" sha256sums.txt
+            gh release create "$TAG" --title "$TAG" --notes-file release_body.md --repo "$REPO" "$ELF" "$PY" "$EXE" sha256sums.txt
           fi
